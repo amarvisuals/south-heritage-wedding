@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --token-ivory: #fffefa;
+  --token-parchment: #fffcf4;
+  --token-cover-sand: #ecdfc2;
+  --token-gold-text: #753900;
+  --token-ochre-ink: #ab5626;
+  --token-umber-ink: #5f250f;
+  --token-door-title: #5c2d01;
+  --token-door-meta: #291401;
+  --token-countdown-num: #772100;
+  --token-ochre-wall: #cfa16f;
+  --token-olive-btn: rgb(101, 118, 5);
+  --token-crimson: #80191b;
+  --token-burgundy-deep: #400c1b;
+  --token-forest-green: #334b47;
+
+  --font-display: 'Lora', Georgia, serif;
+  --font-door: 'Crimson Pro', Georgia, serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-editorial: 'Cormorant Garamond', Georgia, serif;
+}
+
+@layer base {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    color: var(--token-umber-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+}
+
+/* Signature 420px editorial invite column on desktop, fluid edge-to-edge on mobile */
+.south-invite-column {
+  width: 100%;
+  max-width: 420px;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  background-color: var(--token-ivory);
+  overflow-x: clip;
+}
+
+@media (min-width: 480px) {
+  .south-invite-column {
+    box-shadow: 0 0 60px rgba(95, 37, 15, 0.08);
+  }
+}
+
+/* Warm painted sandstone plaster wall texture for Celebration Doors */
+.sandstone-ochre-wall {
+  background-color: var(--token-ochre-wall);
+  background-image:
+    radial-gradient(ellipse at 20% 32%, rgba(246, 214, 166, 0.48) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 42%, rgba(169, 114, 59, 0.38) 0%, transparent 48%),
+    radial-gradient(ellipse at 18% 72%, rgba(158, 102, 50, 0.36) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 90%, rgba(235, 198, 145, 0.42) 0%, transparent 52%),
+    linear-gradient(180deg, #cfa16f 0%, #c89762 48%, #d3a673 100%);
+}
+
+/* 3D Door hinge utilities */
+.door-perspective {
+  perspective: 1150px;
+  perspective-origin: 50% 48%;
+}
+
+.door-leaf-3d {
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+}
+
+@keyframes subtleFloatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.scroll-cue-float {
+  animation: subtleFloatSlow 2.8s ease-in-out infinite;
+}
+
+@keyframes eqPulse1 {
+  0%, 100% { height: 7px; }
+  50% { height: 17px; }
+}
+@keyframes eqPulse2 {
+  0%, 100% { height: 16px; }
+  50% { height: 6px; }
+}
+@keyframes eqPulse3 {
+  0%, 100% { height: 9px; }
+  50% { height: 15px; }
+}
+
+.eq-bar-1 { animation: eqPulse1 0.85s ease-in-out infinite; }
+.eq-bar-2 { animation: eqPulse2 0.72s ease-in-out infinite; }
+.eq-bar-3 { animation: eqPulse3 0.95s ease-in-out infinite; }
